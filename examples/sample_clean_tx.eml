@@ -1,0 +1,33 @@
+From: HexaForge Security <no-reply@acme.example>
+To: engineer@company.example
+Reply-To: support@acme.example
+Return-Path: <bounce@acme.example>
+Date: Fri, 25 Dec 2026 12:00:00 +0000
+Message-ID: <tx-20261225-001@acme.example>
+Subject: Your workspace sign-in verification code
+DKIM-Signature: v=1; a=rsa-sha256; d=acme.example; s=google; bh=AAAA; b=BBBB
+Authentication-Results: mx.google.com; dkim=pass header.d=acme.example; spf=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="boundary-tx-001"
+
+--boundary-tx-001
+Content-Type: text/plain; charset="utf-8"
+
+Hi there,
+
+Your one-time verification code is 482910. It expires in 10 minutes.
+If you did not request this sign-in, please contact support@acme.example.
+
+--boundary-tx-001
+Content-Type: text/html; charset="utf-8"
+
+<!doctype html>
+<html>
+<body>
+  <p>Hi there,</p>
+  <p>Your one-time verification code is <strong>482910</strong>. It expires in 10 minutes.</p>
+  <p>If you did not request this sign-in, visit <a href="https://acme.example/security">acme.example/security</a>.</p>
+</body>
+</html>
+
+--boundary-tx-001--
