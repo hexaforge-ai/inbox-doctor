@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inbox-doctor"
+version = "0.1.0"
+description = "Zero-dependency Gmail & Enterprise Email Deliverability Doctor — SPF 10-lookup & DKIM key-size auditor, RFC 8058 / 102KB clip .eml optimizer, DMARC XML Shadow-IT analyzer, and CI gate."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "HexaForge" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["email", "deliverability", "gmail", "spf", "dkim", "dmarc", "rfc8058", "bimi", "mta-sts", "ci"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Communications :: Email",
+  "Topic :: Security",
+]
+
+[project.scripts]
+inbox-doctor = "inbox_doctor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hexaforge-ai/inbox-doctor"
+Repository = "https://github.com/hexaforge-ai/inbox-doctor"
+Support = "https://buymeacoffee.com/hexaforge"
+
+[tool.setuptools.packages.find]
+where = ["src"]
