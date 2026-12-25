@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python3 -m unittest discover -s tests -v
+      - name: Smoke test CLI
+        env:
+          PYTHONPATH: src
+        run: |
+          python3 -m inbox_doctor check-eml examples/sample_clean_tx.eml --mode transactional
+          python3 -m inbox_doctor dmarc-report examples/sample_dmarc_report.xml
+          python3 -m inbox_doctor plan --domain example.com --volume tx:2000 --volume marketing:3500
